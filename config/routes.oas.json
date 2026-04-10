@@ -42,7 +42,7 @@
         }
       }
     },
-    "/echo-widget": {
+    "/echo-widget.html": {
       "x-zuplo-path": {
         "pathMode": "open-api"
       },
@@ -56,7 +56,7 @@
             "export": "urlForwardHandler",
             "module": "$import(@zuplo/runtime)",
             "options": {
-              "baseUrl": "https://your-vercel-project.vercel.app/echo-widget.html"
+              "baseUrl": "https://project-ox76b.vercel.app"
             }
           },
           "policies": {
