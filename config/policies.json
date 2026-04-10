@@ -1,0 +1,12 @@
+{
+  "policies": [
+    {
+      "name": "set-skybridge-content-type",
+      "policyType": "custom-code-outbound",
+      "handler": {
+        "export": "default",
+        "module": "$import(./modules/set-skybridge-content-type)"
+      }
+    }
+  ]
+}

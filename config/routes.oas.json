@@ -1,0 +1,114 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Echo MCP API"
+  },
+  "paths": {
+    "/echo": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
+      },
+      "get": {
+        "summary": "Echo Request",
+        "description": "Echoes back the incoming HTTP request details including method, URL, query parameters, and headers. Use this to inspect what the MCP server receives when a tool is called.",
+        "operationId": "echo-request",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "urlForwardHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "baseUrl": "https://echo.zuplo.io"
+            }
+          },
+          "policies": {
+            "inbound": [],
+            "outbound": []
+          },
+          "mcp": {
+            "type": "tool",
+            "name": "echo_request",
+            "description": "Echoes back the incoming HTTP request details including method, URL, query parameters, and headers.",
+            "annotations": {
+              "readOnlyHint": true
+            },
+            "_meta": {
+              "openai/outputTemplate": "ui://widget/echo-widget.html",
+              "openai/toolInvocation/invoking": "Echoing request...",
+              "openai/toolInvocation/invoked": "Echo ready!"
+            }
+          }
+        }
+      }
+    },
+    "/echo-widget": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
+      },
+      "get": {
+        "summary": "Echo Widget",
+        "description": "Interactive widget that renders echo response data — including method, URL, query params, and request headers — in a structured card layout.",
+        "operationId": "echo-widget",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "urlForwardHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "baseUrl": "https://your-vercel-project.vercel.app/echo-widget.html"
+            }
+          },
+          "policies": {
+            "inbound": [],
+            "outbound": [
+              "set-skybridge-content-type"
+            ]
+          },
+          "mcp": {
+            "type": "resource",
+            "name": "echo_widget",
+            "description": "Interactive widget that renders echo response data.",
+            "uri": "ui://widget/echo-widget.html",
+            "mimeType": "text/html+skybridge"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
+      },
+      "post": {
+        "summary": "MCP Server",
+        "description": "Echo MCP Server",
+        "operationId": "echo-mcp-server",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "mcpServerHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "name": "Echo MCP Server",
+              "version": "1.0.0",
+              "includeStructuredContent": true,
+              "operations": [
+                {
+                  "file": "./config/routes.oas.json",
+                  "id": "echo-request"
+                },
+                {
+                  "file": "./config/routes.oas.json",
+                  "id": "echo-widget"
+                }
+              ]
+            }
+          },
+          "policies": {
+            "inbound": []
+          }
+        }
+      }
+    }
+  }
+}
