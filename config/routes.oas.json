@@ -36,7 +36,10 @@
             "_meta": {
               "openai/outputTemplate": "ui://widget/echo-widget.html",
               "openai/toolInvocation/invoking": "Echoing request...",
-              "openai/toolInvocation/invoked": "Echo ready!"
+              "openai/toolInvocation/invoked": "Echo ready!",
+              "ui": {
+                "resourceUri": "ui://widget/echo-claude.html"
+              }
             }
           }
         }
@@ -47,8 +50,8 @@
         "pathMode": "open-api"
       },
       "get": {
-        "summary": "Echo Widget",
-        "description": "Interactive widget that renders echo response data — including method, URL, query params, and request headers — in a structured card layout.",
+        "summary": "Echo Widget (ChatGPT)",
+        "description": "Interactive widget that renders echo response data for ChatGPT.",
         "operationId": "echo-widget",
         "x-zuplo-route": {
           "corsPolicy": "none",
@@ -67,10 +70,39 @@
           },
           "mcp": {
             "type": "resource",
-            "name": "echo_widget",
-            "description": "Interactive widget that renders echo response data.",
+            "name": "echo_widget_chatgpt",
+            "description": "Interactive widget that renders echo response data (ChatGPT).",
             "uri": "ui://widget/echo-widget.html",
             "mimeType": "text/html+skybridge"
+          }
+        }
+      }
+    },
+    "/echo-claude.html": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
+      },
+      "get": {
+        "summary": "Echo Widget (Claude)",
+        "description": "Interactive widget that renders echo response data for Claude MCP Apps.",
+        "operationId": "echo-widget-claude",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "default",
+            "module": "$import(./modules/widget-claude)",
+            "options": {}
+          },
+          "policies": {
+            "inbound": [],
+            "outbound": []
+          },
+          "mcp": {
+            "type": "resource",
+            "name": "echo_widget_claude",
+            "description": "Interactive widget that renders echo response data (Claude).",
+            "uri": "ui://widget/echo-claude.html",
+            "mimeType": "text/html;profile=mcp-app"
           }
         }
       }
@@ -100,6 +132,10 @@
                 {
                   "file": "./config/routes.oas.json",
                   "id": "echo-widget"
+                },
+                {
+                  "file": "./config/routes.oas.json",
+                  "id": "echo-widget-claude"
                 }
               ]
             }
